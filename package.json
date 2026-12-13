@@ -1,0 +1,10 @@
+{
+  "name": "pulsestream",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "all": "node scripts/dev-all.mjs",
+    "dev": "node scripts/dev-all.mjs",
+    "stop": "docker compose down"
+  }
+}

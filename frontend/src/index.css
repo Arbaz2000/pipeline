@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+:root {
+  /* Strict Casio F-91W Module 593 Palette (DESIGN.md) */
+  --bezel-bg: #141517;
+  --bezel-panel: #1E2024;
+  --bezel-line-blue: #1D5B9E;
+  --bezel-line-gold: #B5892E;
+  --bezel-text: #E5E7EB;
+  --lcd-bg: #9BA592;
+  --lcd-bg-lit: #78E046;
+  --lcd-ink: #181C16;
+  --lcd-ghost: rgba(24, 28, 22, 0.11);
+  --lcd-alert: #9E2A2B;
+
+  --font-bezel: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-lcd: 'DSEG7-Classic', 'DSEG7 Classic', 'Orbitron', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  min-block-size: 100dvb;
+  background-color: var(--bezel-bg);
+  color: var(--bezel-text);
+  font-family: var(--font-bezel);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible focus outlines (modern-web-guidance: accessibility) */
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--bezel-line-gold);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding-inline: 12px;
+  padding-block: 8px;
+  background-color: var(--lcd-bg-lit);
+  color: var(--lcd-ink);
+  border: 1px solid var(--lcd-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* Watch Outer Chassis */
+.f91w-shell {
+  inline-size: 100%;
+  max-inline-size: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(10px, 2vw, 24px);
+  padding-block: clamp(10px, 2vh, 20px);
+}
+
+.f91w-bezel {
+  background-color: var(--bezel-bg);
+  border: 2px solid var(--bezel-line-blue);
+  padding: 4px;
+  border-radius: 2px;
+}
+
+.f91w-bezel-inner {
+  background-color: var(--bezel-panel);
+  border: 1px solid var(--bezel-line-gold);
+  padding: clamp(10px, 1.4vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bezel Typography */
+.bezel-label {
+  font-family: var(--font-bezel);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bezel-text);
+}
+
+/* Physical Watch Side-Pusher Buttons */
+.pusher-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.f91w-pusher {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-block-size: 46px;
+  padding-inline: 12px;
+  padding-block: 8px;
+  background-color: var(--bezel-bg);
+  color: var(--bezel-text);
+  border: 1px solid var(--bezel-line-blue);
+  border-radius: 0;
+  font-family: var(--font-bezel);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 50ms linear, background-color 80ms linear, border-color 80ms linear;
+}
+
+.f91w-pusher:hover {
+  border-color: var(--bezel-line-gold);
+}
+
+.f91w-pusher:active {
+  transform: translateY(1px);
+}
+
+.f91w-pusher[aria-pressed='true'] {
+  border-color: var(--lcd-bg-lit);
+  background-color: var(--bezel-panel);
+}
+
+.f91w-pusher-alert[aria-pressed='true'] {
+  border-color: var(--lcd-alert);
+}
+
+.f91w-pusher:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Recessed Olive-Grey LCD Cutout */
+.lcd-viewport {
+  background-color: var(--lcd-bg);
+  color: var(--lcd-ink);
+  border: 2px solid var(--bezel-bg);
+  outline: 1px solid var(--bezel-line-blue);
+  border-radius: 2px;
+  padding: 12px;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background-color 60ms linear;
+}
+
+.lcd-viewport-lit {
+  background-color: var(--lcd-bg-lit);
+}
+
+.lcd-mini {
+  background-color: var(--lcd-bg);
+  color: var(--lcd-ink);
+  border: 1px solid var(--bezel-line-gold);
+  border-radius: 2px;
+  padding-inline: 10px;
+  padding-block: 6px;
+}
+
+.lcd-divider {
+  border: 0;
+  border-block-start: 1px solid var(--lcd-ink);
+  margin: 0;
+}
+
+.lcd-divider-soft {
+  border: 0;
+  border-block-start: 1px solid var(--lcd-ghost);
+  margin: 0;
+}
+
+/* 7-Segment Numeric Readout with Ghost 8888 Traces */
+.seg-readout {
+  position: relative;
+  display: inline-grid;
+  font-family: var(--font-lcd);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.seg-ghost {
+  grid-area: 1 / 1;
+  color: var(--lcd-ghost);
+  user-select: none;
+  pointer-events: none;
+}
+
+.seg-value {
+  grid-area: 1 / 1;
+  color: var(--lcd-ink);
+  text-align: end;
+}
+
+.seg-value-alert {
+  color: var(--lcd-alert);
+}
+
+/* Main 3-Module Hardware Grid */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 1120px) {
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* LCD Scrollable Containers & Custom Scrollbars (modern-web-guidance: customize-scrollbar-color-and-thickness) */
+.lcd-scroller {
+  --scrollbar-thumb: var(--lcd-ink);
+  --scrollbar-track: var(--lcd-bg);
+
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .lcd-scroller {
+    scrollbar-width: auto;
+  }
+
+  .lcd-scroller::-webkit-scrollbar {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+
+  .lcd-scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+
+  .lcd-scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Responsive Semantic Table inside LCD (modern-web-guidance: responsive-table) */
+.lcd-table-wrapper {
+  max-inline-size: 100%;
+  max-block-size: 270px;
+  border: 1px solid var(--lcd-ink);
+  container: keyspace-table / inline-size;
+}
+
+.lcd-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lcd-table caption {
+  text-align: start;
+  padding-inline: 6px;
+  padding-block: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-block-end: 1px solid var(--lcd-ink);
+}
+
+.lcd-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--lcd-ink);
+  color: var(--lcd-bg);
+}
+
+.lcd-table th,
+.lcd-table td {
+  padding-inline: 6px;
+  padding-block: 4px;
+  text-align: start;
+  border-block-end: 1px solid var(--lcd-ghost);
+  white-space: nowrap;
+}
+
+.lcd-table tbody th {
+  font-weight: 700;
+  max-inline-size: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-table tbody td {
+  max-inline-size: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container keyspace-table (inline-size < 320px) {
+  .lcd-table,
+  .lcd-table thead,
+  .lcd-table tbody,
+  .lcd-table tr,
+  .lcd-table th,
+  .lcd-table td {
+    display: block;
+  }
+
+  .lcd-table thead {
+    display: none;
+  }
+
+  .lcd-table tr {
+    border-block-end: 1px solid var(--lcd-ink);
+    padding-block: 4px;
+  }
+
+  .lcd-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--lcd-bg);
+    max-inline-size: 100%;
+  }
+
+  .lcd-table tbody td {
+    max-inline-size: 100%;
+  }
+
+  .lcd-table {
+    --col-type: "TYPE";
+    --col-ttl: "TTL";
+    --col-val: "VAL";
+  }
+
+  .lcd-table td:nth-child(2)::before {
+    content: var(--col-type) ": ";
+    font-weight: 700;
+  }
+
+  .lcd-table td:nth-child(3)::before {
+    content: var(--col-ttl) ": ";
+    font-weight: 700;
+  }
+
+  .lcd-table td:nth-child(4)::before {
+    content: var(--col-val) ": ";
+    font-weight: 700;
+  }
+}
+
+/* Segmented Watch-Chime Bar Graph */
+.chime-bar {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+  block-size: 10px;
+}
+
+.chime-seg {
+  background-color: var(--lcd-ghost);
+  border-radius: 0;
+}
+
+.chime-seg-on {
+  background-color: var(--lcd-ink);
+}
+
+.chime-seg-alert {
+  background-color: var(--lcd-alert);
+}
+
+/* Inverted LCD Tag (0px radius, high contrast) */
+.lcd-tag {
+  display: inline-block;
+  padding-inline: 5px;
+  padding-block: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--lcd-ink);
+  border-radius: 0;
+}
+
+.lcd-tag-solid {
+  background-color: var(--lcd-ink);
+  color: var(--lcd-bg);
+}
+
+.lcd-tag-alert {
+  background-color: var(--lcd-alert);
+  color: var(--bezel-text);
+  border-color: var(--lcd-alert);
+}
